@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060606">
+<meta name="description" content="Informe ejecutivo de Closer Search para Despierta en Pareja">
+<title>Despierta en Pareja · Informe ejecutivo · Closer Search</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M15 1 28.5 9v16L15 33 1.5 25V9Z' fill='%23060606' stroke='%23C9A84C' stroke-width='2'/%3E%3Cpath d='m9.5 17.5 4 4 7.5-8.5' fill='none' stroke='%23C9A84C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--void:#060606;--void2:#0d0d0c;--card:#121211;--card2:#171715;--gold:#C9A84C;--gold2:#E3C77A;--goldd:rgba(201,168,76,.14);--ink:#EDEAE2;--dim:#a39e92;--dim2:#7d786d;--line:rgba(201,168,76,.18);--line2:rgba(237,234,226,.08);--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--void);color:var(--ink);font:17px/1.7 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,li{text-align:justify;hyphens:none;-webkit-hyphens:none}
+a{color:var(--gold)}
+::selection{background:var(--gold);color:var(--void)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.eyebrow{font-family:"Cinzel",serif;letter-spacing:.18em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+.gold{color:var(--gold)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(6,6,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.logo b{color:var(--gold);font-weight:600}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{color:var(--dim);text-decoration:none;transition:color .2s}
+.links a:hover,.links a.act{color:var(--gold)}
+.nav .cta-s{font-size:14px;padding:9px 16px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;white-space:nowrap}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+@media(max-width:980px){.links{display:none}}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 50% at 75% 35%,rgba(201,168,76,.16),transparent 60%),radial-gradient(40% 40% at 10% 90%,rgba(201,168,76,.08),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);pointer-events:none;opacity:.6}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.95;margin:22px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#cfcabe;max-width:58ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-size:14px;color:var(--dim)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.seal{width:min(100%,360px);justify-self:center;aspect-ratio:1}
+.seal path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.seal .ck{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s 2.1s ease forwards}
+.seal circle{animation:spin 60s linear infinite;transform-origin:50% 50%}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--dim2);z-index:1;text-transform:uppercase}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.seal{width:200px;order:-1;justify-self:start}}
+/* sections */
+.sec{padding:clamp(80px,11vw,140px) 0;border-top:1px solid var(--line2);position:relative}
+.sec.alt{background:var(--void2)}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(36px,5vw,62px);line-height:1;margin:14px 0 0;text-wrap:balance}
+.head p{margin:0;color:#cfcabe;font-size:18px}
+.num{font-family:"Cinzel",serif;color:var(--gold);font-size:13px;letter-spacing:.2em}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{background:var(--void);padding:30px 26px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:10px;color:var(--dim);font-size:15px;line-height:1.45;text-align:left}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.ins{border-left:2px solid var(--gold);padding:4px 0 4px 20px}
+.ins p{margin:0}
+@media(max-width:860px){.insights{grid-template-columns:1fr}}
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two p:first-child{margin-top:0}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pill{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+.pill b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--gold);display:block;line-height:1.1}
+.pill span{color:var(--dim);font-size:15px;display:block;margin-top:6px;line-height:1.5;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);border-radius:40px;padding:7px 15px;font-size:14px;color:#d8d3c6;background:rgba(201,168,76,.05)}
+/* evolution */
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-bottom:56px}
+.evo::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--line),var(--gold),var(--line))}
+.evo div{padding:34px 20px 0 0;position:relative}
+.evo div::before{content:"";position:absolute;top:3px;left:0;width:13px;height:13px;border-radius:50%;background:var(--void2);border:2px solid var(--gold)}
+.evo b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);font-weight:600;display:block;line-height:1}
+.evo span{display:block;color:#cfcabe;font-size:15px;margin-top:8px;line-height:1.5;text-align:left}
+@media(max-width:860px){.evo{grid-template-columns:1fr 1fr;row-gap:24px}.evo::before{display:none}}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:10px 10px 4px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end}
+.step:nth-child(1){min-height:150px}.step:nth-child(2){min-height:190px}.step:nth-child(3){min-height:230px}.step:nth-child(4){min-height:270px}.step:nth-child(5){min-height:310px}.step:nth-child(6){min-height:350px;background:linear-gradient(180deg,rgba(201,168,76,.22),var(--card));border-color:var(--line)}
+.step i{font-style:normal;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.15em;color:var(--dim2)}
+.step b{display:block;font-size:16px;line-height:1.3;margin:6px 0}
+.step em{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);font-weight:600;line-height:1}
+.step small{display:block;color:var(--dim);font-size:13px;margin-top:8px;line-height:1.4}
+@media(max-width:980px){.stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.step{min-height:0!important}}
+@media(max-width:560px){.stairs{grid-template-columns:1fr 1fr}}
+.foot{font-size:14px;color:var(--dim2);margin-top:18px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:26px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line);transform:translateY(-3px)}
+.card .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:0 0 8px;line-height:1.1}
+.card p{margin:0;color:#cfcabe;font-size:15.5px}
+.card .big{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px}
+/* funnel */
+.funnel{display:grid;gap:10px;margin-top:8px}
+.fn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.fn span{font-size:14px;color:var(--dim);text-align:right}
+.fn i{display:block;height:46px;border-radius:6px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,.45));position:relative}
+.fn i.leak{background:repeating-linear-gradient(135deg,rgba(201,168,76,.32) 0 8px,rgba(201,168,76,.12) 8px 16px);border:1px dashed var(--gold)}
+.fn i em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--void);font-weight:600}
+.fn i.leak em{color:var(--gold2)}
+@media(max-width:560px){.fn{grid-template-columns:1fr;gap:6px}.fn span{text-align:left}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--gold)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vs>div{border-radius:var(--r);padding:30px;background:var(--card);border:1px solid var(--line2)}
+.vs>div.warn{border-color:var(--line);background:linear-gradient(160deg,rgba(201,168,76,.1),var(--card) 55%)}
+.vs h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0 0 18px;font-weight:600}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+.qs{counter-reset:q;display:grid;gap:12px;margin-top:22px}
+.qs li{list-style:none;counter-increment:q;padding:18px 20px 18px 64px;position:relative;background:var(--void);border:1px solid var(--line2);border-radius:10px}
+.qs li::before{content:"0" counter(q);position:absolute;left:20px;top:16px;font-family:"Cinzel",serif;color:var(--gold);font-size:15px}
+.qs b{display:block;margin-bottom:2px}
+/* fronts */
+.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.front{border:1px solid var(--line2);border-radius:var(--r);padding:34px;background:var(--card);position:relative;overflow:hidden}
+.front::after{content:attr(data-n);position:absolute;right:20px;top:-8px;font-family:"Cormorant Garamond",serif;font-size:120px;color:rgba(201,168,76,.07);font-weight:600;line-height:1}
+.front h3{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0 0 10px;font-weight:600;position:relative;z-index:1}
+.front p{margin:0;color:#cfcabe;position:relative;z-index:1}
+.front .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-family:"Cinzel",serif}
+@media(max-width:860px){.fronts{grid-template-columns:1fr}}
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.care div{border-top:1px solid var(--gold);padding-top:16px}
+.care b{display:block;font-size:16px;margin-bottom:6px}
+.care p{margin:0;font-size:15px;color:var(--dim)}
+@media(max-width:860px){.care{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+/* flow to guide */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:48px}
+.fl{padding:26px 24px;border:1px solid var(--line2);background:var(--card);position:relative}
+.fl:first-child{border-radius:var(--r) 0 0 var(--r)}.fl:last-child{border-radius:0 var(--r) var(--r) 0;background:linear-gradient(160deg,rgba(201,168,76,.16),var(--card) 60%);border-color:var(--line)}
+.fl+.fl{border-left:0}
+.fl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.fl b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;margin:8px 0 6px;line-height:1.1}
+.fl span{color:var(--dim);font-size:14.5px;line-height:1.5;display:block;text-align:left}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.fl{border-radius:0!important;border-left:1px solid var(--line2)!important}}
+.window{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0a09;box-shadow:0 40px 120px -40px rgba(201,168,76,.25)}
+.wbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);background:#0f0f0e}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#2a2926}
+.wbar span{margin-left:10px;font-size:13px;color:var(--dim)}
+.wtabs{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.wtabs button{flex:none;border:1px solid var(--line);background:transparent;color:#d8d3c6;border-radius:40px;padding:7px 14px;font:500 13px "DM Sans",sans-serif;cursor:pointer}
+.wtabs button.on{background:var(--gold);color:var(--void);border-color:var(--gold)}
+.wtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);min-height:300px}
+.wmain{padding:28px;border-right:1px solid var(--line2)}
+.wmain .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-family:"Cinzel",serif}
+.wmain h4{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.3;margin:10px 0 18px;text-align:left}
+.wmain .src{font-size:13px;color:var(--dim2);margin-top:18px;text-align:left}
+.ans{display:grid;gap:8px}
+.ans span{border:1px solid var(--line2);border-radius:8px;padding:10px 14px;font-size:14.5px;color:#d8d3c6}
+.wside{padding:24px;font-size:14px;color:var(--dim)}
+.wside b{display:block;color:var(--ink);font-size:14px;margin:14px 0 4px}
+.wside b:first-child{margin-top:0}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}.wmain{border-right:0;border-bottom:1px solid var(--line2)}}
+/* timeline */
+.tl{display:grid;gap:0;border-left:1px solid var(--line);margin-left:8px}
+.tl div{padding:0 0 34px 34px;position:relative}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--void);border:2px solid var(--gold)}
+.tl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.tl b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:4px 0;line-height:1.15}
+.tl p{margin:0;color:#cfcabe}
+.money{margin-top:36px;padding:28px 30px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(120deg,rgba(201,168,76,.12),transparent 70%);display:flex;gap:22px;align-items:center}
+.money b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1;white-space:nowrap}
+.money p{margin:0}
+@media(max-width:560px){.money{flex-direction:column;align-items:flex-start}}
+/* final */
+.final{text-align:center;padding:clamp(100px,14vw,170px) 0;position:relative;overflow:hidden;border-top:1px solid var(--line2)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(201,168,76,.2),transparent 70%)}
+.final .wrap{position:relative}
+.final h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;margin:16px auto 20px;max-width:16ch;text-wrap:balance}
+.final p{max-width:62ch;margin:0 auto;color:#cfcabe;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 30px;border-radius:60px;background:var(--gold);color:var(--void);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;font-family:"DM Sans",sans-serif}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(201,168,76,.1)}
+.btn:focus-visible,.cta-s:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.final .btn{margin-top:38px}
+.sign{border-top:1px solid var(--line2);padding:48px 0 56px}
+.sign .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.sign .n{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.1}
+.sign .r{color:var(--dim);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.seal path,.seal .ck{stroke-dashoffset:0}}
+/* ajustes */
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.hero h1 em{display:block;font-size:.6em;line-height:1.08;margin-top:.18em}
+.head{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.head h2{font-size:clamp(34px,4.4vw,56px)}
+.kpi b{white-space:nowrap;font-size:clamp(38px,4.2vw,58px)}
+.money b{flex:none;white-space:nowrap}
+#captacion .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+.step small,.fl span,.evo span,.kpi span,.pill span{text-align:left}
+
+
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="logo" href="#top"><svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28.5 9v16L15 33 1.5 25V9Z" fill="none" stroke="#C9A84C" stroke-width="1.6"/><path d="m9.5 17.5 4 4 7.5-8.5" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CLOSER <b>SEARCH</b></span></a>
+<div class="links"><a href="#resumen">Resumen</a><a href="#negocio">Negocio</a><a href="#evolucion">Evolución</a><a href="#vemos">Lo que vemos</a><a href="#equipo">Equipo de cierre</a><a href="#guia">Guía de ventas</a><a href="#arranque">Arranque</a></div>
+<a class="cta-s" href="cuestionario.html">Cuestionario</a>
+</div><i class="bar" id="bar"></i></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<div class="eyebrow">Informe ejecutivo · Diciembre 2026</div>
+<h1>Despierta en Pareja<br><em>de la conversación a la decisión</em></h1>
+<p class="lead">Lo que hemos entendido de vuestro proyecto, lo que vemos desde fuera y cómo un equipo de cierre formado en vuestro método puede convertir el interés que ya generáis en parejas acompañadas.</p>
+<div class="meta"><div>Para<b>Ana y Georgi</b></div><div>Preparado por<b>Closer Search</b></div><div>Siguiente paso<b>Cuestionario de diagnóstico</b></div></div>
+</div>
+<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(201,168,76,.25)" stroke-width="1" stroke-dasharray="2 6"/><path d="M100 22 168 61v78l-68 39-68-39V61Z" fill="none" stroke="#C9A84C" stroke-width="2.2"/><path d="M100 44 148 72v56l-48 28-48-28V72Z" fill="none" stroke="rgba(201,168,76,.4)" stroke-width="1"/><path class="ck" d="m76 102 17 17 32-36" fill="none" stroke="#E3C77A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div><div class="scroll">Desliza</div></header>
+
+<section class="sec" id="resumen"><div class="wrap">
+<div class="head rv"><div><div class="num">01 · En resumen</div><h2>Generáis más interés del que hoy podéis atender</h2></div><p>El reto de Despierta en Pareja no está en conseguir contactos. Está en hablar con ellos a tiempo y acompañar su decisión.</p></div>
+<div class="kpis rv">
+<div class="kpi"><b data-n="2000" data-f="dot">2.000</b><span>contactos en vuestro CRM sin abrir ni contactar</span></div>
+<div class="kpi"><b>300–500</b><span>leads nuevos cada mes</span></div>
+<div class="kpi"><b data-n="6">6</b><span>escalones de oferta, del recurso gratuito al programa de cinco meses</span></div>
+<div class="kpi"><b>+100K</b><span>visualizaciones en vuestros vídeos más vistos</span></div>
+</div>
+<div class="insights">
+<div class="ins rv"><p>Vuestro contenido conecta. Las parejas se reconocen en vuestras escenas y responden con palabras clave, tests y guías.</p></div>
+<div class="ins rv"><p>Vuestra oferta ha crecido y ya tiene una puerta de entrada para cada momento. Eso exige decidir qué proponer a cada pareja.</p></div>
+<div class="ins rv"><p>Hoy nadie se dedica a cerrar. Las llamadas dependen de Georgi, y su tiempo es también el de vuestras sesiones.</p></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="negocio"><div class="wrap">
+<div class="head rv"><div><div class="num">02 · A qué os dedicáis</div><h2>Entrenamiento para parejas que todavía quieren intentarlo</h2></div><p>Acompañáis online, desde toda España, a parejas en crisis o en desconexión. Lo hacéis los dos, como psicóloga y coach, y también como pareja.</p></div>
+<div class="two">
+<div class="rv">
+<p>Vuestra diferencia frente a una terapia de pareja convencional es clara y atraviesa toda vuestra comunicación. Los patrones no se rompen hablando más de ellos, se rompen entrenando respuestas nuevas. Por eso trabajáis habilidades concretas, con tareas entre sesiones y práctica en directo.</p>
+<p>La base es el autoconocimiento de cada uno (heridas, patrones, historia y límites) y, debajo de todo, el cuerpo, porque un sistema nervioso agotado no puede regularse. Sobre esa base construís cuatro pilares.</p>
+<div class="chips"><span class="chip">Regularte</span><span class="chip">Reparar</span><span class="chip">Validar</span><span class="chip">No devolver el golpe</span><span class="chip">Celebrar lo bueno</span></div>
+</div>
+<div class="pillars rv">
+<div class="pill"><b>Comunicación</b><span>Decir lo que os pasa sin que acabe en ataque ni en silencio.</span></div>
+<div class="pill"><b>Conflicto</b><span>Discutir sin haceros daño y saber reparar después.</span></div>
+<div class="pill"><b>Visión</b><span>Volver a tener un proyecto común, no solo una logística.</span></div>
+<div class="pill"><b>Intimidad</b><span>Recuperar el contacto, el deseo y la confianza.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="evolucion"><div class="wrap">
+<div class="head rv"><div><div class="num">03 · Cómo ha evolucionado vuestra oferta</div><h2>Del programa único a una escalera completa</h2></div><p>Empezasteis con un solo proceso de acompañamiento de cinco meses. Con el tiempo habéis abierto formatos más accesibles para llegar a parejas que aún no están preparadas para ese paso.</p></div>
+<div class="evo rv">
+<div><b>Inicio</b><span>Contenido de desarrollo personal y primeros pasos de la marca.</span></div>
+<div><b>2024</b><span>El foco pasa a la pareja y llegan los primeros vídeos virales.</span></div>
+<div><b>2025</b><span>Talleres y eventos gratuitos, y el programa de cinco meses como oferta principal.</span></div>
+<div><b>2026</b><span>Escalera de productos, lanzamientos con masterclass y publicación diaria.</span></div>
+</div>
+<div class="stairs rv">
+<div class="step"><i>01</i><b>Test, guías y masterclass</b><em>Gratis</em><small>Primer contacto</small></div>
+<div class="step"><i>02</i><b>Mapa de las 6 Heridas</b><em>17 €</em><small>Primera compra</small></div>
+<div class="step"><i>03</i><b>30 Días · Romper el Bucle</b><em>197 €</em><small>Empezar a cambiar</small></div>
+<div class="step"><i>04</i><b>Fase 1</b><em>497–597 €</em><small>Evaluación a fondo</small></div>
+<div class="step"><i>05</i><b>Las 5 Habilidades</b><em>497–697 €</em><small>Grupo de 10 semanas</small></div>
+<div class="step"><i>06</i><b>Programa de cinco meses</b><em>En llamada</em><small>Acompañamiento completo</small></div>
+</div>
+<p class="foot rv">Precios según vuestros canales públicos. El del programa de cinco meses lo confirmamos en el cuestionario.</p>
+</div></section>
+
+<section class="sec alt" id="captacion"><div class="wrap">
+<div class="head rv"><div><div class="num">04 · Cómo captáis</div><h2>Un sistema de atracción que ya funciona</h2></div><p>Cada pieza de contenido lleva a un siguiente paso claro. Es lo más difícil de construir, y ya lo tenéis.</p></div>
+<div class="grid">
+<div class="card rv"><span class="big">5.500+</span><h3>Contenido diario</h3><p>Seguidores en TikTok y escenas de casa en las que muchas parejas se reconocen. Varios vídeos superan las 100.000 visualizaciones.</p></div>
+<div class="card rv"><span class="big">7</span><h3>Palabras clave</h3><p>TEST, CONEXIÓN, COMUNICACIÓN, RADIOGRAFÍA, SEÑALES, MASTERCLASS y SESIÓN. Cada una abre una conversación.</p></div>
+<div class="card rv"><span class="big">6</span><h3>Guías y un test</h3><p>Seis guías gratuitas y un test de 25 preguntas que sitúa a cada pareja.</p></div>
+<div class="card rv"><span class="big">1</span><h3>Modelo de lanzamiento</h3><p>Masterclass en directo, grupo de WhatsApp y oferta con fecha límite, como Las 5 Habilidades en noviembre.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="vemos"><div class="wrap">
+<div class="head rv"><div><div class="num">05 · Lo que vemos</div><h2>El valor se queda entre el interés y la decisión</h2></div><p>No es un problema de captación. Es un problema de capacidad para atender a tiempo a quien ya ha levantado la mano.</p></div>
+<div class="two" style="margin-bottom:48px">
+<div class="funnel rv" aria-label="Del interés a la decisión">
+<div class="fn"><span>Interés</span><i style="width:100%"><em>Contenido, test y guías</em></i></div>
+<div class="fn"><span>Contacto en CRM</span><i style="width:86%"><em>2.000 + 300–500/mes</em></i></div>
+<div class="fn"><span>Conversación</span><i class="leak" style="width:34%"><em>Aquí se pierde</em></i></div>
+<div class="fn"><span>Decisión</span><i style="width:18%"></i></div>
+</div>
+<div class="rv"><p style="margin-top:0">En una decisión tan personal como pedir ayuda para la pareja, el momento importa. Quien escribe en mitad de un lanzamiento y no recibe respuesta suele dejarlo pasar, y quien lleva semanas sin noticias necesita un motivo nuevo para volver a hablar.</p><p>Hoy tenéis las dos situaciones a la vez, y una tercera, quienes ya compraron un producto de entrada y nadie les acompaña hacia el siguiente paso.</p></div>
+</div>
+<div class="vs">
+<div class="rv"><h3>Lo que ya funciona</h3><ul class="list">
+<li>Sabéis generar interés. Vuestros mejores vídeos parten de frases reales que la gente dice o escucha en casa.</li>
+<li>Tenéis autoridad (psicóloga sanitaria y coach, pareja en la vida real, más de 150 parejas acompañadas) y opiniones reales de clientes.</li>
+<li>Hay un producto para cada momento de la pareja, y cada pieza de contenido lleva a un paso concreto.</li>
+</ul></div>
+<div class="warn rv"><h3>Dónde se queda el valor</h3><ol class="qs" style="margin-top:0">
+<li><b>2.000 contactos sin trabajar</b>Personas que os pidieron algo y que se enfrían cada semana que pasa.</li>
+<li><b>Lanzamientos que desbordan</b>Más consultas de las que se pueden responder en la ventana de la oferta.</li>
+<li><b>Un solo camino al programa</b>Quien compra un producto de entrada necesita una conversación para dar el siguiente paso.</li>
+<li><b>Nadie dedicado a cerrar</b>Las llamadas dependen de Georgi y le quitan tiempo de las sesiones.</li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="equipo"><div class="wrap">
+<div class="head rv"><div><div class="num">06 · Dónde actuaría el equipo de cierre</div><h2>Cuatro frentes, un mismo método</h2></div><p>Un equipo formado en vuestra forma de trabajar, que se presenta como parte de Despierta en Pareja y acompaña a cada pareja hasta su decisión.</p></div>
+<div class="fronts">
+<div class="front rv" data-n="1"><span class="tag">Base de contactos</span><h3>Recuperar los 2.000 contactos</h3><p>Ordenarlos por origen y antigüedad, empezar por los más recientes y con más intención, y retomar la conversación con un motivo nuevo, como el test, una guía o la Fase 1.</p></div>
+<div class="front rv" data-n="2"><span class="tag">Lanzamientos</span><h3>Reforzar cada lanzamiento</h3><p>Un equipo preparado con dos semanas de antelación que responde a palabras clave y mensajes en el momento y acompaña la decisión dentro de la ventana de la oferta.</p></div>
+<div class="front rv" data-n="3"><span class="tag">Llamada de diagnóstico</span><h3>El paso adecuado para cada pareja</h3><p>Una conversación que entiende en qué punto está la pareja y propone lo que de verdad le conviene, sea la Fase 1, Las 5 Habilidades o el programa.</p></div>
+<div class="front rv" data-n="4"><span class="tag">Programa de cinco meses</span><h3>Del producto de entrada al proceso completo</h3><p>Seguimiento de quienes ya han comprado un producto de entrada, para acompañarlos cuando estén preparados para el acompañamiento completo.</p></div>
+</div>
+<div class="care">
+<div class="rv"><b>Vuestro tono</b><p>Guía de ventas hecha a medida, con vuestras palabras y vuestro método.</p></div>
+<div class="rv"><b>Vuestros límites</b><p>Violencia, miedo o infidelidad reciente, con protocolo de derivación a Ana.</p></div>
+<div class="rv"><b>Sin promesas</b><p>Nadie diagnostica ni promete resultados. La decisión es de la pareja.</p></div>
+<div class="rv"><b>Mejora continua</b><p>Objeciones y motivos de compra vuelven a vuestro marketing.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="guia"><div class="wrap">
+<div class="head rv"><div><div class="num">07 · De vuestras respuestas a la guía de ventas</div><h2>Cada respuesta construye una pieza del proceso</h2></div><p>El cuestionario no es un trámite. Con él construimos el informe operativo del equipo y la guía de ventas interactiva que acompaña cada conversación, de principio a fin.</p></div>
+<div class="flow rv">
+<div class="fl"><i>Paso 1</i><b>Cuestionario</b><span>Vuestros productos, condiciones, procesos, límites y materiales.</span></div>
+<div class="fl"><i>Paso 2</i><b>Informe operativo</b><span>Todo lo que el equipo debe saber de Despierta en Pareja, en un solo documento.</span></div>
+<div class="fl"><i>Paso 3</i><b>Equipo de cierre</b><span>Perfiles seleccionados y formados con un roleplay de una situación de pareja.</span></div>
+<div class="fl"><i>Paso 4</i><b>Guía de ventas</b><span>La herramienta que guía cada llamada, cada mensaje y cada cierre.</span></div>
+</div>
+<div class="window rv" aria-label="Vista previa de la guía de ventas">
+<div class="wbar"><i></i><i></i><i></i><span>Guía de ventas · Despierta en Pareja · vista previa</span></div>
+<div class="wtabs" id="wtabs" role="tablist"></div>
+<div class="wbody"><div class="wmain" id="wmain" aria-live="polite"></div><div class="wside" id="wside"></div></div>
+</div>
+<p class="foot rv">Vista previa ilustrativa. Los textos definitivos se escriben con vuestras respuestas y los revisáis vosotros antes de usarlos.</p>
+</div></section>
+
+<section class="sec alt" id="arranque"><div class="wrap">
+<div class="head rv"><div><div class="num">08 · Cómo arrancaríamos</div><h2>Paso a paso, con datos reales</h2></div><p>Empezamos con una prueba acotada para fijar objetivos con vuestros datos, no con suposiciones.</p></div>
+<div class="two">
+<div class="tl rv">
+<div><i>Paso 1</i><b>Vuestras respuestas</b><p>El cuestionario de diagnóstico, para no dar nada por supuesto.</p></div>
+<div><i>Paso 2</i><b>Informe operativo y guía de ventas</b><p>Construidos con vuestro método y revisados por vosotros.</p></div>
+<div><i>Paso 3</i><b>Selección del equipo</b><p>La elección final es vuestra, después de un roleplay.</p></div>
+<div><i>Paso 4</i><b>Prueba con un primer bloque</b><p>Informe semanal de contactos, llamadas y decisiones.</p></div>
+<div style="padding-bottom:0"><i>Paso 5</i><b>Lanzamiento y continuidad</b><p>Refuerzo en la ventana de la oferta y, si funciona, equipo estable para los leads de cada mes.</p></div>
+</div>
+<div class="rv">
+<p style="margin-top:0">Trabajamos con vuestras herramientas (GoHighLevel, WhatsApp y vuestros enlaces de pago oficiales), dejando cada llamada registrada en vuestro CRM con los mismos datos. Recibiréis informes de resultados y un análisis de objeciones y motivos de pérdida que alimenta vuestro contenido.</p>
+<p>Una coordinación sencilla, con un grupo de WhatsApp del proyecto y una reunión breve de seguimiento cada semana, para ajustar sobre la marcha.</p>
+<div class="money"><b>0 € fijos</b><p>Sin cuota fija ni pagos por adelantado. Solo cobramos cuando vuestro equipo cierra una venta. La comisión se acuerda con vosotros antes de empezar.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="final" id="siguiente"><div class="wrap">
+<div class="eyebrow rv">09 · El siguiente paso</div>
+<h2 class="rv">Contadnos vuestro negocio por dentro</h2>
+<p class="rv">Un cuestionario de diagnóstico por bloques sobre vuestros productos y sus condiciones, las parejas que os llegan, las ventas hasta hoy, la base de contactos, los lanzamientos, los pagos, el material que ya tenéis y los límites de vuestro método. Se guarda solo y podéis hacerlo en varios días.</p>
+<a class="btn rv" href="cuestionario.html">Abrir el cuestionario de diagnóstico <span aria-hidden="true">→</span></a>
+</div></section>
+
+<footer class="sign"><div class="wrap">
+<div><div class="n">David Martínez-Bayer</div><div class="r">CEO y Fundador de Closer Search</div></div>
+<div class="r" style="text-align:right"><a href="https://www.closersearch.com">www.closersearch.com</a><br>david@closersearch.com · +34 663 347 696</div>
+</div></footer>
+
+<script>(function(){
+var d=document,nav=d.getElementById('nav'),bar=d.getElementById('bar');
+function sc(){var h=d.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;nav.classList.toggle('on',y>30);bar.style.width=(m>0?y/m*100:0)+'%';
+var cur='';d.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});
+d.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',sc,{passive:true});sc();
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){var n=+el.dataset.n,dot=el.dataset.f==='dot',t0=null;if(red)return;
+function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=dot?v.toLocaleString('es-ES'):v;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+d.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+var T=[
+['Ficha del lead','Antes de llamar','Pareja, origen del contacto, producto que ya compró y resultado del test. Todo a la vista antes de marcar.',['Origen · test, guía, masterclass o mensaje','Producto previo · Mapa, 30 Días o ninguno','Comercial asignado'],'Herramientas y accesos · La base de contactos'],
+['Leads','Recuperar la conversación','«Hola, [Nombre]. Soy [Comercial], del equipo de Despierta en Pareja. Hace unas semanas hiciste el test sobre vuestra relación, ¿cómo estáis ahora?»',['Mensaje según el origen','Recuperación según dónde se quedó','Reenganche tras días sin respuesta'],'La base de contactos · Material para el equipo'],
+['Oferta','La escalera, clara','Qué incluye cada producto, a quién le conviene y cuál es el siguiente paso natural de cada pareja.',['Fase 1 · evaluación','Las 5 Habilidades · grupo','Programa de cinco meses'],'Bloques de producto · Recorrido de la pareja'],
+['Marcos','Lo que el equipo nunca hace','Nadie diagnostica, nadie promete resultados y nadie usa la urgencia emocional para presionar.',['Criterios de exclusión','Derivación a Ana','Frases que no se usan'],'Vuestro método y sus límites'],
+['Llamada en vivo','El closer pregunta','«Cuéntame, ¿qué está pasando ahora mismo en vuestra relación?»',['Discutimos siempre por lo mismo','Estamos desconectados, como compañeros de piso','Mi pareja no quiere hacer nada'],'Recorrido de la pareja · Las parejas que os llegan'],
+['Objeciones','Si la pareja dice','«Ya probamos terapia y no funcionó.»',['Se pregunta qué echaron en falta','Se explica la diferencia del entrenamiento','Se vuelve al objetivo de la pareja'],'Ventas hasta hoy'],
+['Cierre y pagos','Cuando la pareja decide','Modalidades de pago, enlaces oficiales y mensaje de bienvenida, enviables por WhatsApp o correo con un clic.',['Pago único','Plazos o Klarna','Bienvenida y primera sesión'],'Pagos y después de la compra'],
+['Ficha para el CRM','Al colgar','Resultado, objeciones, motivo de pérdida y siguiente paso, con el formato de vuestro CRM para copiar y pegar.',['Resultado de la llamada','Objeción principal','Fecha del siguiente contacto'],'Herramientas y accesos · Expectativas']];
+var tb=d.getElementById('wtabs'),mn=d.getElementById('wmain'),sd=d.getElementById('wside');if(!tb)return;
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(i){tb.innerHTML=T.map(function(x,j){return '<button type="button" role="tab" aria-selected="'+(j===i)+'" class="'+(j===i?'on':'')+'" data-i="'+j+'">'+esc(x[0])+'</button>'}).join('');
+var x=T[i];mn.innerHTML='<div class="lbl">'+esc(x[1])+'</div><h4>'+esc(x[2])+'</h4><div class="ans">'+x[3].map(function(a){return '<span>'+esc(a)+'</span>'}).join('')+'</div><div class="src">Se construye con · '+esc(x[4])+'</div>';
+sd.innerHTML='<b>Pareja</b>[Nombre] y [Pareja]<b>Origen</b>Test · perfil del resultado<b>Comercial</b>[Comercial]<b>Siguiente paso</b>Según la conversación'}
+tb.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+show(4);
+})();
+</script>
+</body>
+</html>
