@@ -33,3 +33,15 @@
   if(hero&&secs.length>1){var c=document.createElement('div');c.className='btns';c.innerHTML='<button class="btn o s" type="button">Abrir todas las secciones</button><button class="btn o s" type="button">Cerrar todas</button>';hero.appendChild(c);
     var bs=c.querySelectorAll('button');bs[0].onclick=function(){secs.forEach(function(s){if(!s.classList.contains('open'))s.querySelector('.head').click()})};bs[1].onclick=function(){secs.forEach(function(s){if(s.classList.contains('open'))s.querySelector('.head').click()})};}
 })();
+
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.sec[id]')).filter(function(s){return s.querySelector('.head h2')});
+  var hero=document.querySelector('.hero .wrap>div');if(!hero||secs.length<2)return;
+  var old=hero.querySelector('.toc');if(old)old.remove();
+  var d=document.createElement('div');d.className='dd';
+  d.innerHTML='<button type="button" aria-expanded="false">Ir a una sección</button><ul>'+secs.map(function(s){var n=(s.querySelector('.num')||{}).textContent||'';var num=(n.match(/^\d+/)||[''])[0];var lab=n.split('·').slice(1).join('·').trim()||s.querySelector('.head h2').textContent;return '<li><a href="#'+s.id+'"><i>'+num+'</i><div><b>'+lab+'</b><span>'+s.querySelector('.head h2').textContent+'</span></div></a></li>'}).join('')+'</ul>';
+  var btns=hero.querySelector('.btns');hero.insertBefore(d,btns||null);
+  var b=d.querySelector('button');b.onclick=function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+  document.addEventListener('click',function(e){if(!d.contains(e.target))d.classList.remove('open')});
+  d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();d.classList.remove('open');var s=document.getElementById(a.getAttribute('href').slice(1));if(s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.head').click();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){}s.scrollIntoView({behavior:'smooth'})})});
+})();
