@@ -15,3 +15,21 @@
     wa:function(t,tel){var n=(tel||'').replace(/\D/g,'');window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank','noopener')}
   };
 })();
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.sec')).filter(function(s){return s.querySelector(':scope>.wrap>.head')&&!s.querySelector('.gtabs')});
+  if(!secs.length)return;
+  secs.forEach(function(s){
+    var w=s.querySelector(':scope>.wrap'),h=w.querySelector(':scope>.head'),b=document.createElement('div');b.className='body';
+    while(h.nextSibling)b.appendChild(h.nextSibling);w.appendChild(b);
+    var t=document.createElement('span');t.className='tg';t.textContent='+';t.setAttribute('aria-hidden','true');h.appendChild(t);
+    h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
+    s.classList.add("fold");if(s.dataset.open!==undefined){s.classList.add("open");h.setAttribute("aria-expanded","true")}
+    function tog(){var o=s.classList.toggle('open');h.setAttribute('aria-expanded',o);if(o)b.querySelectorAll('.rv').forEach(function(r){r.classList.add('in')})}
+    h.addEventListener('click',tog);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  });
+  function openHash(){var id=location.hash.slice(1);if(!id)return;var s=document.getElementById(id);if(s&&s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.head').click();if(s)setTimeout(function(){s.scrollIntoView({behavior:'smooth'})},30)}
+  window.addEventListener('hashchange',openHash);openHash();
+  var hero=document.querySelector('.hero .wrap>div');
+  if(hero&&secs.length>1){var c=document.createElement('div');c.className='btns';c.innerHTML='<button class="btn o s" type="button">Abrir todas las secciones</button><button class="btn o s" type="button">Cerrar todas</button>';hero.appendChild(c);
+    var bs=c.querySelectorAll('button');bs[0].onclick=function(){secs.forEach(function(s){if(!s.classList.contains('open'))s.querySelector('.head').click()})};bs[1].onclick=function(){secs.forEach(function(s){if(s.classList.contains('open'))s.querySelector('.head').click()})};}
+})();

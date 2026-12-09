@@ -115,3 +115,13 @@ details>div{padding:0 20px 18px;color:#d8d3c6}
 input,select,textarea{width:100%;background:var(--void);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px "DM Sans";}
 textarea{min-height:80px;resize:vertical}
 label{font-size:13px;color:var(--dim);display:block;margin:10px 0 5px}
+/* secciones desplegables */
+.sec.fold .head{cursor:pointer;margin-bottom:0;position:relative;padding-right:64px}
+.sec.fold .head:hover h2{color:var(--gold2)}
+.sec.fold .tg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;background:transparent;transition:.25s}
+.sec.fold.open .tg{transform:translateY(-50%) rotate(45deg);background:var(--gold);color:var(--void)}
+.sec.fold .body{display:none;margin-top:clamp(30px,4vw,50px)}
+.sec.fold.open .body{display:block}
+.sec.fold{padding:clamp(34px,4.5vw,56px) 0}
+.foldall{display:flex;gap:8px;justify-content:flex-end;margin:18px 0 0}
+@media(max-width:860px){.sec.fold .tg{top:auto;bottom:0;transform:none}.sec.fold.open .tg{transform:rotate(45deg)}}
