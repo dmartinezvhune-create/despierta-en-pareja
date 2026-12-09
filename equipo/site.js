@@ -35,13 +35,18 @@
 })();
 
 (function(){
+  var L=document.querySelector('.nav .links');if(!L)return;
+  var page=(location.pathname.split('/').pop()||'index.html');
+  var G1=[['operativo.html','1 · Informe operativo'],['reactivacion.html','2 · Reactivación'],['arranque.html','3 · Arranque']];
+  var G2=[['index.html#dudas','Dudas rápidas'],['operativo.html#escalera','Productos y precios'],['operativo.html#fase1','La Fase 1'],['operativo.html#habilidades','Las 5 Habilidades'],['operativo.html#nunca','Lo que nunca se dice'],['operativo.html#autoridad','Cifras que se citan'],['guia.html#objeciones','Objeciones'],['guia.html#pagos','Cierre y pagos'],['guia.html#chat','Mensajes de chat'],['arranque.html#turnos','Turnos'],['operativo.html#datos','Datos personales']];
   var secs=[].slice.call(document.querySelectorAll('section.sec[id]')).filter(function(s){return s.querySelector('.head h2')});
-  var hero=document.querySelector('.hero .wrap>div');if(!hero||secs.length<2)return;
-  var old=hero.querySelector('.toc');if(old)old.remove();
-  var d=document.createElement('div');d.className='dd';
-  d.innerHTML='<button type="button" aria-expanded="false">Ir a una sección</button><ul>'+secs.map(function(s){var n=(s.querySelector('.num')||{}).textContent||'';var num=(n.match(/^\d+/)||[''])[0];var lab=n.split('·').slice(1).join('·').trim()||s.querySelector('.head h2').textContent;return '<li><a href="#'+s.id+'"><i>'+num+'</i><div><b>'+lab+'</b><span>'+s.querySelector('.head h2').textContent+'</span></div></a></li>'}).join('')+'</ul>';
-  var btns=hero.querySelector('.btns');hero.insertBefore(d,btns||null);
-  var b=d.querySelector('button');b.onclick=function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)};
-  document.addEventListener('click',function(e){if(!d.contains(e.target))d.classList.remove('open')});
-  d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();d.classList.remove('open');var s=document.getElementById(a.getAttribute('href').slice(1));if(s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.head').click();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){}s.scrollIntoView({behavior:'smooth'})})});
+  function grp(name,items){return '<div class="ndd"><button type="button" class="ndd-b">'+name+' <span class="caret">▾</span></button><div class="ndd-m">'+items.map(function(i){var act=i[0].split('#')[0]===page&&i[0].indexOf('#')<0?' class="act"':'';return '<a href="'+i[0]+'"'+act+'>'+i[1]+'</a>'}).join('')+'</div></div>'}
+  var h='<a href="index.html"'+(page==='index.html'?' class="act"':'')+'>Inicio</a>'+grp('Aprender',G1)+grp('Consultar',G2);
+  if(secs.length>1)h+=grp('En esta página',secs.map(function(s){var n=(s.querySelector('.num')||{}).textContent||'';var lab=n.split('·').slice(1).join('·').trim()||s.querySelector('.head h2').textContent;return ['#'+s.id,lab]}));
+  h+='<a class="ncta'+(page==='guia.html'?' act':'')+'" href="guia.html">Guía de llamada</a>';
+  L.innerHTML=h;
+  L.querySelectorAll('.ndd').forEach(function(d){var b=d.querySelector('.ndd-b');b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.contains('open');L.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open')})});
+  document.addEventListener('click',function(e){if(!L.contains(e.target))L.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')})});
+  L.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;L.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')});L.classList.remove('open');
+    var href=a.getAttribute('href');if(href.charAt(0)==='#'){e.preventDefault();var s=document.getElementById(href.slice(1));if(s){if(s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.head').click();try{history.replaceState(null,'',href)}catch(x){}s.scrollIntoView({behavior:'smooth'})}}});
 })();
