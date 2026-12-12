@@ -37,8 +37,8 @@
 (function(){
   var L=document.querySelector('.nav .links');if(!L)return;
   var page=(location.pathname.split('/').pop()||'index.html');
-  var G1=[['operativo.html','1 · Informe operativo'],['recuperacion.html','2 · Recuperación de leads'],['arranque.html','3 · Arranque']];
-  var G2=[['index.html#dudas','Dudas rápidas'],['operativo.html#escalera','Productos y precios'],['operativo.html#fase1','La Fase 1'],['operativo.html#habilidades','Las 5 Habilidades'],['operativo.html#nunca','Lo que nunca se dice'],['operativo.html#autoridad','Cifras que se citan'],['guia.html#objeciones','Objeciones'],['guia.html#pagos','Cierre y pagos'],['guia.html#chat','Mensajes de chat'],['arranque.html#turnos','Turnos'],['operativo.html#datos','Datos personales']];
+  var G1=[['operativo.html','1 · Informe operativo'],['recuperacion.html','2 · Recuperación de leads'],['arranque.html','3 · Arranque'],['formacion.html','4 · Formación']];
+  var G2=[['index.html#dudas','Dudas rápidas'],['operativo.html#escalera','Productos y precios'],['operativo.html#fase1','La Fase 1'],['operativo.html#habilidades','Las 5 Habilidades'],['operativo.html#nunca','Lo que nunca se dice'],['operativo.html#autoridad','Cifras que se citan'],['guia.html#objeciones','Objeciones'],['guia.html#pagos','Cierre y pagos'],['guia.html#chat','Mensajes de chat'],['guia.html#seguimiento','Seguimiento'],['formacion.html#prueba','Prueba final'],['arranque.html#turnos','Turnos'],['operativo.html#datos','Datos personales']];
   var secs=[].slice.call(document.querySelectorAll('section.sec[id]')).filter(function(s){return s.querySelector('.head h2')});
   function grp(name,items){return '<div class="ndd"><button type="button" class="ndd-b">'+name+' <span class="caret">▾</span></button><div class="ndd-m">'+items.map(function(i){var act=i[0].split('#')[0]===page&&i[0].indexOf('#')<0?' class="act"':'';return '<a href="'+i[0]+'"'+act+'>'+i[1]+'</a>'}).join('')+'</div></div>'}
   var h='<a href="index.html"'+(page==='index.html'?' class="act"':'')+'>Inicio</a>'+grp('Aprender',G1)+grp('Consultar',G2);
